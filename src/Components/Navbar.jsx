@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
@@ -7,6 +8,7 @@ export default function NavBar() {
     const menuRef = useRef(null);
 
     const [menuOpen, setMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState("home");
 
     // NAVBAR ENTRANCE ANIMATION
     useEffect(() => {
@@ -34,6 +36,50 @@ export default function NavBar() {
     }, []);
 
 
+    // SCROLL SPY - ACTIVE SECTION DETECTION
+    useEffect(() => {
+
+        const sectionIds = [
+            "home",
+            "About",
+            "myWorks",
+            "techStack",
+            "contact"
+        ];
+
+        const sections = sectionIds
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+                        setActiveSection(entry.target.id);
+                    }
+
+                });
+
+            },
+
+            {
+                root: null,
+                rootMargin: "-30% 0px -60% 0px",
+                threshold: 0
+            }
+
+        );
+
+        sections.forEach(section => observer.observe(section));
+
+        return () => observer.disconnect();
+
+    }, []);
+
+
     // MOBILE MENU ANIMATION
     useEffect(() => {
 
@@ -54,7 +100,6 @@ export default function NavBar() {
 
             } else {
 
-                // Desktop-la menu always visible
                 gsap.set(menuRef.current, {
                     clearProps: "height,opacity"
                 });
@@ -64,7 +109,6 @@ export default function NavBar() {
 
         animateMenu();
 
-        // Screen resize handling
         mediaQuery.addEventListener("change", animateMenu);
 
         return () => {
@@ -100,28 +144,49 @@ export default function NavBar() {
             <div
                 className="nav-Links"
                 ref={menuRef}
+                id="mobile-navigation"
             >
 
-                <a href="#home" onClick={closeMenu}>
+                <a
+                    href="#home"
+                    onClick={closeMenu}
+                    className={activeSection === "home" ? "active" : ""}
+                    aria-current={activeSection === "home" ? "page" : undefined}
+                >
                     Home
                 </a>
 
-                <a href="#About" onClick={closeMenu}>
+                <a
+                    href="#About"
+                    onClick={closeMenu}
+                    className={activeSection === "About" ? "active" : ""}
+                    aria-current={activeSection === "About" ? "page" : undefined}
+                >
                     About Me
                 </a>
 
-                <a href="#myWorks" onClick={closeMenu}>
+                <a
+                    href="#myWorks"
+                    onClick={closeMenu}
+                    className={activeSection === "myWorks" ? "active" : ""}
+                    aria-current={activeSection === "myWorks" ? "page" : undefined}
+                >
                     Works
                 </a>
 
-                <a href="#techStack" onClick={closeMenu}>
+                <a
+                    href="#techStack"
+                    onClick={closeMenu}
+                    className={activeSection === "techStack" ? "active" : ""}
+                    aria-current={activeSection === "techStack" ? "page" : undefined}
+                >
                     Tech Stack
                 </a>
 
-                {/* Mobile Contact Link */}
+                {/* MOBILE CONTACT LINK */}
                 <a
                     href="#contact"
-                    className="mobile-contact"
+                    className={`mobile-contact ${activeSection === "contact" ? "active" : ""}`}
                     onClick={closeMenu}
                 >
                     Contact Me
@@ -133,7 +198,10 @@ export default function NavBar() {
             {/* DESKTOP CONTACT BUTTON */}
             <div className="nav-Action">
 
-                <a href="#contact" className="nav-btn">
+                <a
+                    href="#contact"
+                    className={`nav-btn ${activeSection === "contact" ? "active" : ""}`}
+                >
                     Contact Me
                 </a>
 
