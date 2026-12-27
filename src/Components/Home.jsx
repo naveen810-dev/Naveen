@@ -78,7 +78,7 @@ export default function Home() {
 
                 <div className="home-Actions scrollUp">
 
-                    <a href="#projects" className="work-btn">
+                    <a href="#works" className="work-btn">
                         <span>View my work</span>
                         <i className="fa-solid fa-arrow-down"></i>
                     </a>
