@@ -120,15 +120,18 @@ a {
   gap: 35px;
   padding: 8px 12px;
 
-  background: rgba(255, 255, 255, 0.96);
+  /* Desktop glass effect */
+  background: rgba(255, 255, 255, 0.76);
 
-  -webkit-backdrop-filter: blur(25px) saturate(180%);
-  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
 
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.62);
   border-radius: 16px;
 
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.10),
+    0 1px 0 rgba(255, 255, 255, 0.45) inset;
 
   isolation: isolate;
   z-index: 10000;
@@ -981,7 +984,7 @@ a {
   flex-direction: column;
   align-items: center;
 
-  gap: 30px;
+  gap: 34px;
 
   animation: scroll 10s linear infinite;
 }
@@ -992,20 +995,20 @@ a {
 
 .TechCard i,
 .TechCard img {
-  width: 40px;
-  height: 40px;
+  width: 58px;
+  height: 58px;
 
   display: block;
   flex-shrink: 0;
 
-  font-size: 40px;
+  font-size: 42px;
   padding: 10px;
 
   background: #FFFFFF;
 
-  box-shadow: 10px 5px 35px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
 
-  border-radius: 12px;
+  border-radius: 15px;
 
   object-fit: contain;
 }
@@ -1015,7 +1018,7 @@ a {
   align-items: center;
   justify-content: center;
 
-  font-size: 30px;
+  font-size: 38px;
 }
 
 .second-column {
@@ -1449,6 +1452,21 @@ form button:hover {
   .tech-stackIcons {
     width: 85%;
     height: auto;
+  }
+
+  .TechCards {
+    padding: 20px 24px;
+  }
+
+  .TechCard i,
+  .TechCard img {
+    width: 52px;
+    height: 52px;
+    padding: 9px;
+  }
+
+  .TechCard i {
+    font-size: 34px;
   }
 
   /* CONTACT */
@@ -1930,13 +1948,17 @@ form button:hover {
 
   .TechCard i,
   .TechCard img {
-    width: 32px;
-    height: 32px;
+    width: 46px;
+    height: 46px;
 
-    padding: 6px;
+    padding: 8px;
 
-    font-size: 23px;
-    border-radius: 9px;
+    font-size: 30px;
+    border-radius: 11px;
+  }
+
+  .TechCard i {
+    font-size: 30px;
   }
 
 
@@ -2109,9 +2131,13 @@ form button:hover {
 
   .TechCard i,
   .TechCard img {
-    width: 28px;
-    height: 28px;
-    padding: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 7px;
+  }
+
+  .TechCard i {
+    font-size: 26px;
   }
 
   #contact {
@@ -2167,3 +2193,122 @@ form button:hover {
 .nav-Links a:hover::after {
     transform: scaleX(1);
 }
+
+.webContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 25px;
+}
+
+/* Project Name */
+.webContent h3 {
+    margin: 0;
+    color: var(--bg-primary);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease;
+}
+
+.webCard:hover .webContent h3 {
+    color: #1B3BD8;
+}
+
+/* Category Bubble */
+.webContent p {
+    margin: 0;
+    padding: 8px 14px;
+
+    color: #312E81;
+    background: #EEF2FF;
+
+    border: 1px solid #DDE3FF;
+    border-radius: 50px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 650;
+
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.webCard:hover .webContent p {
+    color: #FFFFFF;
+    background: #312E81;
+    border-color: #312E81;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+
+    .webContent {
+        padding: 17px;
+        gap: 10px;
+    }
+
+    .webContent h3 {
+        font-size: 15px;
+    }
+
+    .webContent p {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+}
+
+
+/* ==========================================
+   FINAL ALIGNMENT POLISH
+========================================== */
+
+/* Keep project title and category aligned */
+.webContent {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.webContent h3 {
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.webContent p {
+  flex-shrink: 0;
+}
+
+/* Larger, balanced technology icons */
+.TechCards {
+  align-items: stretch;
+}
+
+.TechCard {
+  align-items: center;
+}
+
+.TechCard i,
+.TechCard img {
+  object-fit: contain;
+}
+
+/* Keep the desktop glass navbar translucent.
+   Mobile intentionally remains more opaque for readability. */
+@media (min-width: 651px) {
+  .navbar {
+    background: rgba(255, 255, 255, 0.76);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    backdrop-filter: blur(22px) saturate(175%);
+  }
+}
+
+@media (max-width: 650px) {
+  .webContent {
+    flex-wrap: nowrap;
+  }
+}
+    

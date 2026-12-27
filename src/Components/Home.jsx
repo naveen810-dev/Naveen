@@ -1,75 +1,109 @@
-import { useEffect } from "react";
+
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+export default function Home() {
 
-gsap.registerPlugin(ScrollTrigger);
+    const homeRef = useRef(null);
 
+    useEffect(() => {
 
-export default function Home(){
+        const ctx = gsap.context(() => {
 
-    useEffect(()=>{
+            const tl = gsap.timeline({
+                defaults: {
+                    ease: "power3.out",
+                }
+            });
 
+            // Profile image animation
+            tl.fromTo(".scrollLeft",
+                {
+                    x: 70,
+                    opacity: 0,
+                    scale: 0.95,
+                },
+                {
+                    x: 0,
+                    opacity: 1,
+                    scale: 1,
+                    duration: 1.1,
+                }
+            );
 
+            // Text animation
+            tl.fromTo(".scrollUp",
+                {
+                    y: 35,
+                    opacity: 0,
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.15,
+                },
+                "-=0.7"
+            );
 
-        gsap.fromTo(".scrollLeft",{
-            x:100,
-        },
-        {
-            x:0,
-            duration:0.5,
-            ease:"power3"
+        }, homeRef);
 
-        })
+        return () => ctx.revert();
 
-        gsap.fromTo(".scrollUp",{
-            y:100,
-        },
-        {
-            y:0,
-            duration:0.5,
-            stagger:0.1
+    }, []);
 
-        })
+    return (
 
-        
-    })
+        <section id="home" ref={homeRef}>
 
-    return(
-        <section id="home">
-            <div className="home-Content scrollRight">
-                <h1 className="scrollUp">HI, I'M
-                    <br /> 
+            <div className="home-Content">
+
+                <h1 className="scrollUp">
+                    HI, I'M
+                    <br />
                     <span>NAVEEN</span>
                 </h1>
 
                 <span className="quote scrollUp">
-                    Transforming Ideas <br />Into Digital Experiences.</span>
+                    Transforming Ideas
+                    <br />
+                    Into Digital Experiences.
+                </span>
 
-                <p  className="scrollUp">I build modern, responsive websites and improve online visibility through SEO. Helping businesses grow with effective digital solutions.</p>
+                <p className="scrollUp">
+                    I build modern, responsive websites and improve
+                    online visibility through SEO. Helping businesses
+                    grow with effective digital solutions.
+                </p>
 
                 <div className="home-Actions scrollUp">
-                    <a href="" className="work-btn">
-                        <span>
-                            View my work
-                        </span>
-                        
+
+                    <a href="#projects" className="work-btn">
+                        <span>View my work</span>
                         <i className="fa-solid fa-arrow-down"></i>
-                        
                     </a>
-                    <a href="" className="get-btn">
-                        Get in touch 
-                        
+
+                    <a href="#contact" className="get-btn">
+                        Get in touch
                         <span className="material-symbols-outlined">
-                        north_east
+                            north_east
                         </span>
                     </a>
+
                 </div>
+
             </div>
+
             <div className="profile scrollLeft">
-                <img src="/Images/Landing Img.webp" alt=""  className="profileImage"/>
+
+                <img
+                    src="/Images/Landing Img.webp"
+                    alt="Naveen - Web Developer"
+                    className="profileImage"
+                />
+
             </div>
-            
+
         </section>
-    )
+    );
 }
