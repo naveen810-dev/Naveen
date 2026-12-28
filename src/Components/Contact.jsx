@@ -10,7 +10,7 @@ export default function Contact(){
         },
         {
             icon:"fa-brands fa-linkedin",
-            link:"www.linkedin.com/in/naveen810",
+            link:"https://www.linkedin.com/in/naveen810",
         },
         {
             icon:"fa-brands fa-github",
