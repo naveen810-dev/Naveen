@@ -265,10 +265,10 @@ export default function About() {
                         </p>
 
                         <div className="who-btn">
-                            <button id="who-wrkBtn">
+                            <a href="#works"><button id="who-wrkBtn">
                                 <p>VIEW MY WORKS</p>
                                 <i className="fa-solid fa-arrow-right arrowLeft"></i>
-                            </button>
+                            </button></a>
                         </div>
 
                     </div>
